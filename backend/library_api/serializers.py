@@ -7,7 +7,10 @@ class AuthorSerializer(serializers.ModelSerializer):
         fields= ['id', 'name', 'bio']
 
 class BookSerializer(serializers.ModelSerializer):
-    authors = AuthorSerializer(many=True, read_only=True)
+    authors = serializers.PrimaryKeyRelatedField(
+        queryset = Author.objects.all(),
+        many=True
+    )
     class Meta:
         model = Book
         fields = ['id', 'title', 'summary', 'publication_date', 'authors']
